@@ -6,7 +6,7 @@
 
 ## O que é
 
-Gerador de currículos **simples, legível e amigável a sistemas ATS** (Applicant Tracking System). O usuário preenche formulários — dados pessoais, formação, experiência, habilidades e idiomas — e obtém um currículo limpo em preview, com exportação para PDF. Tudo roda no navegador, sem backend.
+Gerador de currículos **simples, legível e amigável a sistemas ATS** (Applicant Tracking System). O usuário preenche formulários, dados pessoais, formação, experiência, habilidades e idiomas, e obtém um currículo limpo em preview, com exportação para PDF. Tudo roda no navegador, sem backend.
 
 ## Status
 
@@ -20,7 +20,7 @@ Em produção. Publicado em <https://kelvinoliveiracode.github.io/gerador-de-cur
 - **Preview em tempo real** do currículo em layout ATS-friendly.
 - **Exportação para PDF** via `html2pdf.js` (nome do arquivo pela entrada do usuário).
 - **Idioma do currículo** (português / inglês) e **interface bilíngue** (`UI_LABELS`).
-- **Persistência automática** em `localStorage` (chave `ats-resume-data`) — os dados sobrevivem ao reload.
+- **Persistência automática** em `localStorage` (chave `ats-resume-data`), os dados sobrevivem ao reload.
 - **Dados de demonstração** pré-carregados na primeira visita.
 - **Botão limpar tudo** com confirmação.
 
@@ -50,7 +50,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 gerador-de-curriculos-ats/
 ├── src/
 │   ├── App.tsx                     # estado + composição
@@ -96,8 +96,8 @@ Não há script de teste (`npm test` não existe no `package.json`) nem suíte a
 ## Decisões técnicas e trade-offs
 
 - **Todo o estado em um `App.tsx`** com `useState`/`useEffect` em vez de Context/state manager: simplicidade para um app de uma tela.
-- **Persistência em `localStorage`** em vez de backend: dados ficam só no navegador — privacidade e deploy estático custo zero, mas sem sincronização entre dispositivos.
-- **`html2pdf.js` para exportação**: renderiza o preview para PDF no cliente; o layout final depende da fidelidade do html2canvas.
+- **Persistência em `localStorage`** em vez de backend: dados ficam só no navegador, privacidade e deploy estático custo zero, mas sem sincronização entre dispositivos.
+- `html2pdf.js` para exportação: renderiza o preview para PDF no cliente; o layout final depende da fidelidade do html2canvas.
 - **Tailwind para o layout** do currículo, pensado para legibilidade por máquina (ATS).
 
 ## Limitações conhecidas e roadmap
@@ -112,6 +112,6 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Autor**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)

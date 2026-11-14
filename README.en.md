@@ -6,7 +6,7 @@
 
 ## What it is
 
-A **simple, clean, ATS-friendly résumé builder** (Applicant Tracking System). The user fills in forms — personal data, education, experience, skills and languages — and gets a clean CV in a live preview, with PDF export. Everything runs in the browser, with no backend.
+A **simple, clean, ATS-friendly résumé builder** (Applicant Tracking System). The user fills in forms, personal data, education, experience, skills and languages, and gets a clean CV in a live preview, with PDF export. Everything runs in the browser, with no backend.
 
 ## Status
 
@@ -16,11 +16,11 @@ In production. Published at <https://kelvinoliveiracode.github.io/gerador-de-cur
 
 ## Features
 
-- **5 section forms**: personal data, education, experience, skills and languages.
+- 5 section forms: personal data, education, experience, skills and languages.
 - **Live preview** of the CV in an ATS-friendly layout.
 - **PDF export** via `html2pdf.js` (file named from the user's input).
 - **Résumé language** (Portuguese / English) and a **bilingual UI** (`UI_LABELS`).
-- **Automatic persistence** in `localStorage` (key `ats-resume-data`) — data survives reload.
+- **Automatic persistence** in `localStorage` (key `ats-resume-data`), data survives reload.
 - **Demo data** preloaded on first visit.
 - **Clear-all button** with confirmation.
 
@@ -50,7 +50,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 gerador-de-curriculos-ats/
 ├── src/
 │   ├── App.tsx                     # state + composition
@@ -96,8 +96,8 @@ There is no test script (`npm test` does not exist in `package.json`) and no aut
 ## Technical decisions and trade-offs
 
 - **All state in a single `App.tsx`** with `useState`/`useEffect` instead of Context or a state manager: simplicity for a single-screen app.
-- **`localStorage` persistence** instead of a backend: data stays in the browser — privacy and zero-cost static deploy, but no cross-device sync.
-- **`html2pdf.js` for export**: renders the preview to PDF on the client; the final layout depends on html2canvas fidelity.
+- **`localStorage` persistence** instead of a backend: data stays in the browser, privacy and zero-cost static deploy, but no cross-device sync.
+- `html2pdf.js` for export: renders the preview to PDF on the client; the final layout depends on html2canvas fidelity.
 - **Tailwind for the CV layout**, designed for machine readability (ATS).
 
 ## Known limitations and roadmap
@@ -112,6 +112,6 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Author**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
